@@ -13,6 +13,7 @@ import {
   generateTestEmail,
   DEFAULT_TEST_PASSWORD,
 } from '../utils/test-user-factory';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Helper to dismiss cookie banner
 async function dismissCookieBanner(page: Page) {
@@ -23,7 +24,7 @@ async function dismissCookieBanner(page: Page) {
 }
 
 test.describe('User Registration E2E', () => {
-  const testPassword = 'ValidPass123!';
+  const testPassword = TEST_PASSWORD;
 
   test.beforeEach(async ({ page }) => {
     await page.goto('/');
