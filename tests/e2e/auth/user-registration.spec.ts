@@ -23,7 +23,7 @@ async function dismissCookieBanner(page: Page) {
 }
 
 test.describe('User Registration E2E', () => {
-  const testPassword = 'ValidPass123!';
+  const testPassword = (process.env.TEST_USER_PRIMARY_PASSWORD ?? '');
 
   test.beforeEach(async ({ page }) => {
     await page.goto('/');

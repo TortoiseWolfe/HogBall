@@ -32,11 +32,11 @@ test.describe('Protected Routes E2E', () => {
   // Use pre-seeded test users - DO NOT sign up new users (rate limited)
   const testEmail = process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com';
   const testPassword =
-    process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!';
+    process.env.TEST_USER_PRIMARY_PASSWORD || (process.env.TEST_USER_PRIMARY_PASSWORD ?? '');
   const secondaryEmail =
     process.env.TEST_USER_SECONDARY_EMAIL || 'test2@example.com';
   const secondaryPassword =
-    process.env.TEST_USER_SECONDARY_PASSWORD || 'TestPassword123!';
+    process.env.TEST_USER_SECONDARY_PASSWORD || (process.env.TEST_USER_PRIMARY_PASSWORD ?? '');
 
   test('should redirect unauthenticated users to sign-in', async ({ page }) => {
     // Attempt to access protected routes without authentication

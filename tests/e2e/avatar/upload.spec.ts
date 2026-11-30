@@ -22,7 +22,7 @@ test.describe('Avatar Upload Flow', () => {
     // Authenticate test user
     const testEmail = process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com';
     const testPassword =
-      process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!';
+      process.env.TEST_USER_PRIMARY_PASSWORD || (process.env.TEST_USER_PRIMARY_PASSWORD ?? '');
 
     await page.goto('/sign-in');
     await page.fill('input[type="email"]', testEmail);
