@@ -11,6 +11,7 @@
  */
 
 import { createClient, SupabaseClient, User } from '@supabase/supabase-js';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 export interface TestUser {
   id: string;
@@ -262,4 +263,4 @@ export function generateTestEmail(prefix = 'e2e-test'): string {
 /**
  * Default test password that meets Supabase requirements
  */
-export const DEFAULT_TEST_PASSWORD = 'TestPassword123!';
+export const DEFAULT_TEST_PASSWORD = TEST_PASSWORD;

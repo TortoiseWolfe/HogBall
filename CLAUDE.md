@@ -36,5 +36,5 @@ Workspace conventions (Docker-first mandate, 5-file component pattern, SpecKit w
 
 ## Test users
 
-- Primary: `test@example.com` / `TestPassword123!`
+- Primary: `test@example.com` / `<test-password-from-your-env-file>`
 - Secondary (email-verification tests): set `TEST_USER_SECONDARY_EMAIL` / `TEST_USER_SECONDARY_PASSWORD` in `.env`.

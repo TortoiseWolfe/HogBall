@@ -10,12 +10,13 @@
  */
 
 import { test, expect } from '@playwright/test';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Test configuration
 const TEST_USER_EMAIL =
   process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com';
 const TEST_USER_PASSWORD =
-  process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!';
+  process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD;
 
 test.describe('Virtual Scrolling Performance', () => {
   test.beforeEach(async ({ page }) => {
