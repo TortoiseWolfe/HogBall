@@ -17,17 +17,18 @@
 
 import { test, expect } from '@playwright/test';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { TEST_PASSWORD } from '../../helpers/test-password';
 
 // Test users - use PRIMARY and TERTIARY from standardized test fixtures
 const USER_A = {
   email: process.env.TEST_USER_PRIMARY_EMAIL || 'test@example.com',
-  password: process.env.TEST_USER_PRIMARY_PASSWORD || 'TestPassword123!',
+  password: process.env.TEST_USER_PRIMARY_PASSWORD || TEST_PASSWORD,
 };
 
 const USER_B = {
   username: 'testuser-b', // Search uses username, not email
   email: process.env.TEST_USER_TERTIARY_EMAIL || 'test-user-b@example.com',
-  password: process.env.TEST_USER_TERTIARY_PASSWORD || 'TestPassword456!',
+  password: process.env.TEST_USER_TERTIARY_PASSWORD || (process.env.TEST_USER_TERTIARY_PASSWORD ?? ''),
 };
 
 // Admin client for cleanup
